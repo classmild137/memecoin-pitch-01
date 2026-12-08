@@ -26,11 +26,18 @@ TEXT = (
 
 
 def main() -> None:
-    assert 1 <= len(TEXT) <= 160, f"pitch must be 1-160 chars, got {len(TEXT)}"
+    text = TEXT.strip()
+    assert 1 <= len(text) <= 160, f"pitch must be 1-160 chars, got {len(text)}"
+    assert "\n" not in text, "pitch must be a single line"
+    # One sentence: exactly one terminal period, at the very end.
+    assert text.endswith(".") and text.count(".") == 1, (
+        "pitch must be exactly one sentence"
+    )
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(TEXT)
+        f.write(text)
     os.chmod("/output/entry.txt", 0o644)
+    print(f"{text} [{len(text)} chars]")
 
 
 if __name__ == "__main__":
